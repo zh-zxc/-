@@ -195,7 +195,7 @@ static func _check_straight(cards: Array[Card]) -> bool:
 		return true
 
 	# 检查A高顺子 (10-J-Q-K-A)
-	if ranks == [1, 10, 11, 12, 13]:
+	if ranks.size() == 5 and ranks[0] == 1 and ranks[1] == 10 and ranks[2] == 11 and ranks[3] == 12 and ranks[4] == 13:
 		return true
 
 	return false

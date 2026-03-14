@@ -46,9 +46,10 @@ func generate_shop(ante: int) -> void:
 		HandEvaluator.HandType.HIGH_CARD
 	]
 	var planet_idx := randi() % planet_names.size()
+	# planet_names 和 planet_hand_types 一一对应，大小一致
 	var planet_data := {
 		"name": planet_names[planet_idx],
-		"hand_type": planet_hand_types[planet_idx] if planet_idx < planet_hand_types.size() else HandEvaluator.HandType.HIGH_CARD,
+		"hand_type": planet_hand_types[planet_idx],
 		"chips_upgrade": 15,
 		"mult_upgrade": 1
 	}

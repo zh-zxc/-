@@ -48,7 +48,7 @@ func apply_effect(score: Scoring.ScoreResult, eval_result: HandEvaluator.EvalRes
 			if spade_count > 0:
 				score.total_mult += 3 * spade_count
 				score.breakdown.append("%s: 黑桃牌 倍率+%d" % [joker_name, 3 * spade_count])
-		"glutt_joker":
+		"gluttony_joker":
 			var club_count := 0
 			for card in eval_result.scoring_cards:
 				if card.suit == Card.Suit.CLUBS:
@@ -138,7 +138,7 @@ static func create_joker(joker_id: String) -> Joker:
 			joker.rarity = Rarity.COMMON
 			joker.cost = 5
 			joker.sell_value = 2
-		"glutt_joker":
+		"gluttony_joker":
 			joker.joker_name = "暴食小丑"
 			joker.description = "每张计分梅花牌 +3 倍率"
 			joker.rarity = Rarity.COMMON
@@ -207,7 +207,7 @@ static func create_joker(joker_id: String) -> Joker:
 ## 获取所有可用小丑ID列表
 static func get_all_joker_ids() -> Array[String]:
 	var ids: Array[String] = [
-		"joker", "greedy_joker", "lusty_joker", "wrathful_joker", "glutt_joker",
+		"joker", "greedy_joker", "lusty_joker", "wrathful_joker", "gluttony_joker",
 		"jolly_joker", "zany_joker", "mad_joker", "crazy_joker", "droll_joker",
 		"half_joker", "scary_face", "banner", "blackboard"
 	]

@@ -228,7 +228,7 @@ func _win_round() -> void:
 	# 计算奖励金币
 	var reward := 1  # 基础奖励
 	# 利息 (每5金币获得1金币，最多5金币)
-	var interest := mini(int(money * INTEREST_RATE), MAX_INTEREST)
+	var interest := mini(money / 5, MAX_INTEREST)
 	# 剩余出牌次数奖励
 	var hand_bonus := hands_remaining
 
