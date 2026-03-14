@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+*.import
+
+# Exported games
+build/
+export/
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
