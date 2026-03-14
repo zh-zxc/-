@@ -1,0 +1,247 @@
+[gd_scene load_steps=2 format=3 uid="uid://game_board_scene"]
+
+[ext_resource type="Script" path="res://scripts/game_board.gd" id="1_board"]
+
+[node name="GameBoard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_board")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="RoundInfo" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="RoundLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RoundInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Ante 1 - 小盲注"
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RoundInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "金币: $4"
+modulate = Color(1, 0.85, 0, 1)
+
+[node name="ScoreDisplay" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 20
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/ScoreDisplay"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "分数: 0"
+modulate = Color(0.3, 0.8, 1, 1)
+
+[node name="TargetLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/ScoreDisplay"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "目标: 300"
+modulate = Color(1, 0.4, 0.4, 1)
+
+[node name="JokerBar" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+
+[node name="JokerContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/JokerBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JokerPlaceholder" type="Label" parent="MarginContainer/VBoxContainer/JokerBar/JokerContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "🃏 小丑牌栏位 (最多5张)"
+modulate = Color(0.5, 0.5, 0.6, 1)
+
+[node name="GameArea" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="HandTypeArea" type="PanelContainer" parent="MarginContainer/VBoxContainer/GameArea"]
+layout_mode = 2
+
+[node name="HandTypeLabel" type="Label" parent="MarginContainer/VBoxContainer/GameArea/HandTypeArea"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "请选择要打出的牌"
+horizontal_alignment = 1
+
+[node name="HandArea" type="PanelContainer" parent="MarginContainer/VBoxContainer/GameArea"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 180)
+
+[node name="HandContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/GameArea/HandArea"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 5
+
+[node name="ActionPanel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/GameArea"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="HandsLabel" type="Label" parent="MarginContainer/VBoxContainer/GameArea/ActionPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "出牌次数: 4"
+modulate = Color(0.3, 0.8, 0.3, 1)
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/GameArea/ActionPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 50)
+theme_override_font_sizes/font_size = 18
+text = "出牌"
+
+[node name="DiscardButton" type="Button" parent="MarginContainer/VBoxContainer/GameArea/ActionPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 50)
+theme_override_font_sizes/font_size = 18
+text = "弃牌"
+
+[node name="DiscardsLabel" type="Label" parent="MarginContainer/VBoxContainer/GameArea/ActionPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "弃牌次数: 3"
+modulate = Color(1, 0.5, 0.3, 1)
+
+[node name="ShopPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="ShopTitle" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "🏪 商店"
+horizontal_alignment = 1
+
+[node name="ShopItems" type="VBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LeaveButton" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 45)
+theme_override_font_sizes/font_size = 18
+text = "离开商店 →"
+
+[node name="GameOverPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GameOverPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResultLabel" type="Label" parent="GameOverPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "游戏结束"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes/font_size = 20
+text = "重新开始"
+
+[node name="ScorePopup" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 200.0
+offset_right = 150.0
+offset_bottom = 320.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScorePopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="ScoreText" type="Label" parent="ScorePopup/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "分数"
+horizontal_alignment = 1
+vertical_alignment = 1
